@@ -69,7 +69,10 @@ module.exports = function(fastify) {
         } catch (err) {
             console.error('SAVE_ITEM ERROR:', err);
             errors_log(err.message, __filename, err.lineNumber || 'unknown');
-            reply.status(500).send(msgs.CATALOG_ITEM_ADD_ERROR);
+            reply.header('Refresh', '3; url=/admin/add_item_to_catalog');
+            reply.status(500).send(msgs.CATALOG_ITEM_ADD_ERROR +
+                '<br>Проверьте: название и автор не пустые, цена — целое число больше нуля, ' +
+                'год публикации — от 1450 до ' + new Date().getFullYear());
         }
     });
 
@@ -95,7 +98,7 @@ module.exports = function(fastify) {
                 reply.header('Refresh', '3; url=/basket');
                 reply.send(msgs.BASKET_ITEM_REMOVED_OK);
             } else {
-                reply.status(400).send(msgs.BASKET_ITEM_REMOVED_ERROR);
+                reply.status(400).send('Товара нет в корзине');
             }
         } catch (err) {
             console.error('REMOVE_FROM_BASKET ERROR:', err);
@@ -131,15 +134,28 @@ module.exports = function(fastify) {
                 address: Cleaner.str(request.body.address)
             };
             if (!orderData.customer || !orderData.email || !orderData.phone || !orderData.address) {
-                return reply.status(400).send('Все поля обязательны для заполнения');
+                reply.header('Refresh', '3; url=/create_order');
+                return reply.status(400).send('Все поля обязательны для заполнения. ' +
+                    'Через 3 секунды вы вернётесь к форме заказа.');
             }
-            Eshop.saveOrder(orderData);
+            if (!/^\S+@\S+\.\S+$/.test(orderData.email)) {
+                reply.header('Refresh', '3; url=/create_order');
+                return reply.status(400).send('Некорректный email. ' +
+                    'Через 3 секунды вы вернётесь к форме заказа.');
+            }
+            if (!/^\+?[0-9\s\-()]{6,}$/.test(orderData.phone)) {
+                reply.header('Refresh', '3; url=/create_order');
+                return reply.status(400).send('Некорректный номер телефона. ' +
+                    'Через 3 секунды вы вернётесь к форме заказа.');
+            }
+            const order_id = Eshop.saveOrder(orderData);
             reply.header('Refresh', '3; url=/catalog');
-            reply.send(msgs.ORDER_SAVED_OK);
+            reply.send(`Заказ №${order_id} успешно оформлен! Через 3 секунды вы будете перенаправлены в каталог.`);
         } catch (err) {
             console.error('SAVE_ORDER ERROR:', err);
             errors_log(err.message, __filename, err.lineNumber || 'unknown');
-            reply.status(500).send(msgs.ORDER_SAVED_ERROR);
+            reply.header('Refresh', '3; url=/create_order');
+            reply.status(500).send('Не удалось оформить заказ. Через 3 секунды вы вернётесь к форме заказа.');
         }
     });
 
@@ -147,8 +163,10 @@ module.exports = function(fastify) {
     fastify.get('/admin/orders', (request, reply) => {
         try {
             const orders = Eshop.getOrders();
+            let message = orders.length === 0 ? 'Заказов пока нет' : '';
             reply.view('orders', {
                 orders,
+                message,
                 isAdmin: Eshop.isAdmin(request),
                 basketCount: Basket.size()
             });
@@ -157,6 +175,7 @@ module.exports = function(fastify) {
             errors_log(err.message, __filename, err.lineNumber || 'unknown');
             reply.view('orders', {
                 orders: [],
+                message: 'Не удалось загрузить заказы',
                 isAdmin: Eshop.isAdmin(request),
                 basketCount: Basket.size()
             });
@@ -174,15 +193,31 @@ module.exports = function(fastify) {
         try {
             const login = Cleaner.str(request.body.login);
             const password = request.body.password || '';
-            const user = new User({ login, password });
 
+            if (!login || !password) {
+                return reply.status(400).view('login', {
+                    isAdmin: false,
+                    basketCount: Basket.size(),
+                    error: 'Заполните логин и пароль'
+                });
+            }
+
+            if (!Eshop.userCheck({ login })) {
+                return reply.status(401).view('login', {
+                    isAdmin: false,
+                    basketCount: Basket.size(),
+                    error: 'Пользователь с таким логином не найден'
+                });
+            }
+
+            const user = new User({ login, password });
             if (Eshop.logIn(request, reply, user)) {
                 return reply.redirect('/admin');
             }
             reply.status(401).view('login', {
                 isAdmin: false,
                 basketCount: Basket.size(),
-                error: 'Неверный логин или пароль'
+                error: 'Неверный пароль'
             });
         } catch (err) {
             console.error('LOGIN ERROR:', err);
@@ -227,7 +262,39 @@ module.exports = function(fastify) {
                 return reply.status(400).view('save_user', {
                     isAdmin: Eshop.isAdmin(request),
                     basketCount: Basket.size(),
-                    error: 'Все поля обязательны',
+                    error: 'Все поля обязательны для заполнения',
+                    success: ''
+                });
+            }
+            if (user.login.length < 3) {
+                return reply.status(400).view('save_user', {
+                    isAdmin: Eshop.isAdmin(request),
+                    basketCount: Basket.size(),
+                    error: 'Логин должен быть не короче 3 символов',
+                    success: ''
+                });
+            }
+            if (user.password.length < 6) {
+                return reply.status(400).view('save_user', {
+                    isAdmin: Eshop.isAdmin(request),
+                    basketCount: Basket.size(),
+                    error: 'Пароль должен быть не короче 6 символов',
+                    success: ''
+                });
+            }
+            if (!/^\S+@\S+\.\S+$/.test(user.email)) {
+                return reply.status(400).view('save_user', {
+                    isAdmin: Eshop.isAdmin(request),
+                    basketCount: Basket.size(),
+                    error: 'Некорректный email',
+                    success: ''
+                });
+            }
+            if (Eshop.userCheck(user)) {
+                return reply.status(400).view('save_user', {
+                    isAdmin: Eshop.isAdmin(request),
+                    basketCount: Basket.size(),
+                    error: 'Пользователь с таким логином уже существует',
                     success: ''
                 });
             }
@@ -260,6 +327,6 @@ module.exports = function(fastify) {
 
     // 404
     fastify.setNotFoundHandler((request, reply) => {
-        reply.status(404).send('404 - Страница не найдена');
+        reply.status(404).send('404 - Страница не найдена. <a href="/catalog">В каталог</a>');
     });
 };
