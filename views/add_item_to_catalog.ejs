@@ -1,0 +1,23 @@
+<h1>Добавить книгу</h1>
+<form method="post" action="/admin/save_item_to_catalog">
+    <div>
+        <label for="title">Название:</label>
+        <input type="text" name="title" id="title" required>
+    </div>
+    <div>
+        <label for="author">Автор:</label>
+        <input type="text" name="author" id="author" required>
+    </div>
+    <div>
+        <label for="price">Цена:</label>
+        <input type="number" name="price" id="price" min="0" step="1" required>
+    </div>
+    <div>
+        <label for="pubyear">Год издания:</label>
+        <input type="number" name="pubyear" id="pubyear" min="1800" max="2100" required>
+    </div>
+    <div>
+        <button type="submit">Добавить</button>
+    </div>
+</form>
+<p><a href="/admin">В админку</a></p>

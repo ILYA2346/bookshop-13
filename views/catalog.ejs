@@ -1,0 +1,26 @@
+<h1>Каталог книг</h1>
+<% if (message) { %><p><%= message %></p><% } %>
+<% if (books.length > 0) { %>
+<table>
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Цена, руб.</th>
+            <th>Год издания</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <% books.forEach(function(book) { %>
+        <tr>
+            <td><%= book.title %></td>
+            <td><%= book.author %></td>
+            <td><%= book.price %></td>
+            <td><%= book.pubyear %></td>
+            <td><a href="/add_item_to_basket?id=<%= book.id %>">В корзину</a></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+<% } %>

@@ -1,0 +1,18 @@
+<h1>Вход в админ-панель</h1>
+<% if (error) { %>
+    <p style="color:red"><%= error %></p>
+<% } %>
+<form method="post" action="/admin/login">
+    <div>
+        <label for="login">Логин:</label>
+        <input type="text" name="login" id="login" required>
+    </div>
+    <div>
+        <label for="password">Пароль:</label>
+        <input type="password" name="password" id="password" required>
+    </div>
+    <div>
+        <button type="submit">Войти</button>
+    </div>
+</form>
+<p><a href="/admin/save_user">Зарегистрироваться</a></p>

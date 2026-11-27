@@ -1,0 +1,33 @@
+<h1>Список заказов</h1>
+<% if (orders.length === 0) { %>
+    <p>Заказов пока нет.</p>
+<% } %>
+<% orders.forEach(function(order) { %>
+<div class="order">
+    <h3>Заказ #<%= order.order_id %> от <%= order.created %></h3>
+    <p>Покупатель: <%= order.customer %> | Email: <%= order.email %> | Телефон: <%= order.phone %></p>
+    <p>Адрес: <%= order.address %></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Цена, руб.</th>
+                <th>Количество</th>
+                <th>Сумма, руб.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% order.items.forEach(function(item) { %>
+            <tr>
+                <td><%= item.title %></td>
+                <td><%= item.price %></td>
+                <td><%= item.quantity %></td>
+                <td><%= item.price * item.quantity %></td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    <p><strong>Итого: <%= order.total %> руб.</strong></p>
+</div>
+<% }) %>
+<p><a href="/admin">В админку</a></p>

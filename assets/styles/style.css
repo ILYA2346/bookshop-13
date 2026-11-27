@@ -1,0 +1,57 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+    color: #222;
+}
+
+nav {
+    padding: 10px 0;
+}
+
+nav a {
+    margin-right: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background: #f4f4f4;
+}
+
+form div {
+    margin-bottom: 12px;
+}
+
+label {
+    display: inline-block;
+    width: 160px;
+}
+
+input {
+    padding: 6px 8px;
+    width: 240px;
+}
+
+button {
+    padding: 8px 20px;
+    cursor: pointer;
+}
+
+.order {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}

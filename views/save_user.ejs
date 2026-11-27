@@ -1,0 +1,21 @@
+<h1>Регистрация пользователя</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<% if (success) { %><p style="color:green"><%- success %></p><% } %>
+<form method="post" action="/admin/save_user">
+    <div>
+        <label for="login">Логин:</label>
+        <input type="text" name="login" id="login" required>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+    </div>
+    <div>
+        <label for="password">Пароль:</label>
+        <input type="password" name="password" id="password" required>
+    </div>
+    <div>
+        <button type="submit">Создать</button>
+    </div>
+</form>
+<p><a href="/admin/login">Уже есть аккаунт? Войти</a></p>

@@ -1,0 +1,7 @@
+[2026-11-27T13:05:36.711Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:05:47.606Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:06:24.958Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:06:45.169Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:08:01.035Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:08:52.933Z] UNIQUE constraint failed: orders.order_id в файле /Users/gumanitarniymir/Downloads/bookshop-13/core/router.js на строке unknown
+[2026-11-27T13:22:47.996Z] Cannot read properties of null (reading 'prepare') в файле unknown на строке unknown

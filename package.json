@@ -1,0 +1,22 @@
+{
+  "name": "bookshop",
+  "version": "1.0.0",
+  "description": "Интернет-магазин книг (Практикум, итоговый проект)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "create-admin": "node core/create_admin.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^9.0.0",
+    "@fastify/formbody": "^7.4.0",
+    "@fastify/jwt": "^8.0.0",
+    "@fastify/static": "^7.0.0",
+    "@fastify/view": "^9.0.0",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^16.4.0",
+    "ejs": "^3.1.9",
+    "fastify": "^4.24.0"
+  }
+}

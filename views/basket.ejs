@@ -1,0 +1,32 @@
+<h1>Корзина</h1>
+<% if (message) { %><p><%= message %></p><% } %>
+<% if (items.length > 0) { %>
+<table>
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Цена, руб.</th>
+            <th>Количество</th>
+            <th>Сумма, руб.</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <% items.forEach(function(item) { %>
+        <tr>
+            <td><%= item.title %></td>
+            <td><%= item.author %></td>
+            <td><%= item.price %></td>
+            <td><%= item.quantity %></td>
+            <td><%= item.price * item.quantity %></td>
+            <td><a href="/remove_item_from_basket?id=<%= item.id %>">Удалить</a></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+<p><strong>Итого: <%= total %> руб.</strong></p>
+<p><a href="/create_order">Оформить заказ</a></p>
+<% } else { %>
+<p><a href="/catalog">Вернуться в каталог</a></p>
+<% } %>

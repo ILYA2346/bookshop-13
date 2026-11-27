@@ -1,0 +1,22 @@
+<h1>Оформление заказа</h1>
+<form method="post" action="/save_order">
+    <div>
+        <label for="customer">Имя:</label>
+        <input type="text" name="customer" id="customer" required>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+    </div>
+    <div>
+        <label for="phone">Телефон:</label>
+        <input type="tel" name="phone" id="phone" required>
+    </div>
+    <div>
+        <label for="address">Адрес доставки:</label>
+        <input type="text" name="address" id="address" required>
+    </div>
+    <div>
+        <button type="submit">Оформить заказ</button>
+    </div>
+</form>
